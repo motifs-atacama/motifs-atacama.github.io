@@ -1,4 +1,4 @@
-name: Compilar sitio
+name: Compilar y publicar sitio
 
 on:
   push:
@@ -13,6 +13,13 @@ concurrency:
   group: pages
   cancel-in-progress: false
 
+env:
+  # Dirección pública del sitio (raíz del dominio).
+  SITE_URL: https://motifs-atacama.github.io
+  BASE_PATH: /
+  # Cambiar a 'true' para ocultar el sitio a los buscadores.
+  NO_INDEXAR: 'false'
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -23,34 +30,21 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-
-      # Versión para el servidor de CENIA (raíz del dominio).
       - name: Compilar (valida todos los campos del contenido)
         run: npm run build
-      - name: Guardar el sitio compilado para CENIA
+      - name: Guardar una copia del sitio compilado
         uses: actions/upload-artifact@v4
         with:
-          name: sitio-havi-atacama
+          name: sitio-motifs-atacama
           path: dist/
           retention-days: 30
-
-      # Prototipo en GitHub Pages (subcarpeta /havi-atacama-web/, sin indexar).
-      - name: Compilar prototipo para GitHub Pages
-        if: github.event_name != 'pull_request'
-        env:
-          SITE_URL: https://laboratorio-de-arqueologia-digital-uc.github.io
-          BASE_PATH: /havi-atacama-web/
-          NO_INDEXAR: 'true'
-        run: |
-          rm -rf dist
-          npm run build
-      - name: Preparar prototipo para GitHub Pages
+      - name: Preparar el sitio para GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist/
 
-  prototipo:
+  publicar:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest

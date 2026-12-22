@@ -7,7 +7,7 @@ Este es el sitio público, en español e inglés, del proyecto «Motifs Across M
 El contenido se edita desde el navegador con [Pages CMS](https://app.pagescms.org), sin tocar código.
 
 1. Entra a https://app.pagescms.org con tu cuenta de GitHub, o con el enlace de invitación que te llegó por correo.
-2. Abre el proyecto `havi-atacama-web`.
+2. Abre el proyecto `motifs-atacama.github.io`.
 3. En el menú de la izquierda elige qué editar:
    - **Avances (noticias):** crea una noticia con «Add an entry».
    - **Equipo:** una ficha por persona, con su foto cuadrada.
@@ -54,13 +54,13 @@ npm run build      # compila en dist/
 
 Variables de entorno opcionales:
 
-- `BASE_PATH`: subcarpeta de publicación, por ejemplo `/havi-atacama-web/` en GitHub Pages. En el servidor de CENIA, con dominio propio, se deja vacía.
-- `SITE_URL`: dominio final. El nombre definitivo del dominio será **motifs-atacama**; se implementará más adelante. Mientras tanto, el valor por defecto en `astro.config.mjs` es provisorio y debe actualizarse cuando el dominio exista.
+- `BASE_PATH`: subcarpeta de publicación. En https://motifs-atacama.github.io el sitio está en la raíz, así que vale `/`.
+- `SITE_URL`: dirección pública del sitio, https://motifs-atacama.github.io.
 
 ## Publicación
 
 Cada cambio en la rama `main` ejecuta el flujo `.github/workflows/build.yml`. Este compila el sitio y deja la carpeta lista como un artefacto descargable llamado `sitio-havi-atacama`. Para el servidor de CENIA basta con copiar el contenido de ese artefacto, es decir `dist/`, a la raíz del sitio. Cuando TI de CENIA entregue el acceso, se puede agregar un paso de copia automática (rsync o SFTP) al mismo flujo.
 
-Mientras se implementa el dominio motifs-atacama, el mismo flujo publica un prototipo en GitHub Pages, en https://laboratorio-de-arqueologia-digital-uc.github.io/havi-atacama-web/. Esa versión se compila con `BASE_PATH=/havi-atacama-web/` y `NO_INDEXAR=true`, por lo que los buscadores no la indexan; la versión para CENIA no lleva esa marca. Para que funcione, en el repositorio debe estar activado Settings → Pages → Source: GitHub Actions. Cuando el sitio pase a CENIA basta con desactivar Pages ahí y borrar el trabajo `prototipo` del flujo.
+El sitio se publica en **https://motifs-atacama.github.io**, desde el repositorio `motifs-atacama/motifs-atacama.github.io` (un fork del original en el GitHub del LAD, `Laboratorio-de-Arqueologia-Digital-UC/havi-atacama-web`). Cada cambio guardado en `main` compila y publica el sitio en uno o dos minutos; si la compilación falla, el sitio publicado no cambia. La configuración está en `.github/workflows/build.yml`: ahí se fijan la dirección (`SITE_URL`), la ruta (`BASE_PATH`) y si los buscadores pueden indexarlo (`NO_INDEXAR`). En el repositorio debe estar activado Settings → Pages → Source: GitHub Actions.
 
 `npm run build:preview` genera una versión con rutas relativas en `preview/`, que se puede abrir sin servidor y sirve para compartir vistas previas.
