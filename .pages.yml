@@ -174,7 +174,7 @@ content:
   - name: orcid
     label: ORCID
     type: string
-    description: Opcional. Dirección completa del perfil, por ejemplo https://orcid.org/0000-0001-9526-9077. Si se llena, la foto de la persona enlaza a su ORCID en la página Equipo.
+    description: Opcional. Dirección completa del perfil, por ejemplo https://orcid.org/0000-0001-9526-9077. Si se llena, la foto de la persona enlaza a su ORCID en la página Equipo y en la portada.
   - name: bio_es
     label: Biografía (español)
     type: rich-text

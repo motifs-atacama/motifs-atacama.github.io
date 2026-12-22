@@ -83,7 +83,21 @@ const proporciones = ['4/3', '1/1', '3/4'];
       {
         equipo.map((p) => (
           <li>
-            {p.data.foto && <Image src={p.data.foto} alt={altFoto(p.data, lang)} width={72} densities={[1, 2]} format="webp" class="foto" />}
+            {p.data.foto &&
+              (p.data.orcid ? (
+                <a
+                  class="foto-enlace"
+                  href={p.data.orcid}
+                  rel="noopener"
+                  target="_blank"
+                  title={`ORCID · ${p.data.nombre}`}
+                  aria-label={`${t(lang, 'perfilOrcid')} ${p.data.nombre} (${t(lang, 'nuevaPestana')})`}
+                >
+                  <Image src={p.data.foto} alt={altFoto(p.data, lang)} width={72} densities={[1, 2]} format="webp" class="foto" />
+                </a>
+              ) : (
+                <Image src={p.data.foto} alt={altFoto(p.data, lang)} width={72} densities={[1, 2]} format="webp" class="foto" />
+              ))}
             <p class="sans">
               <strong>{p.data.nombre}</strong>
               <br />
@@ -182,6 +196,27 @@ const proporciones = ['4/3', '1/1', '3/4'];
     flex: 0 0 auto;
     width: 64px;
     height: 64px;
+  }
+  /* Foto enlazada al perfil ORCID: un anillo indica que se puede hacer clic. */
+  .equipo-breve .foto-enlace {
+    flex: 0 0 auto;
+    display: block;
+    border-radius: 50%;
+    line-height: 0;
+    outline-offset: 3px;
+  }
+  .equipo-breve .foto-enlace .foto {
+    box-shadow: 0 0 0 2px var(--roca), 0 0 0 3px var(--linea);
+    transition: box-shadow 160ms ease-out;
+  }
+  .equipo-breve .foto-enlace:hover .foto,
+  .equipo-breve .foto-enlace:focus-visible .foto {
+    box-shadow: 0 0 0 2px var(--roca), 0 0 0 4px var(--magenta);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .equipo-breve .foto-enlace .foto {
+      transition: none;
+    }
   }
   .equipo-breve p {
     margin: 0;
