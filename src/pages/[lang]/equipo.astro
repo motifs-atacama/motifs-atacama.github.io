@@ -28,7 +28,21 @@ const grupos = [
             const bio = md(campo(p.data, 'bio', lang));
             return (
               <li class="persona">
-                {p.data.foto && <Image src={p.data.foto} alt={altFoto(p.data, lang)} width={g.clave === 'investigacion' ? 128 : 88} densities={[1, 2]} format="webp" class="foto" />}
+                {p.data.foto &&
+                  (p.data.orcid ? (
+                    <a
+                      class="foto-enlace"
+                      href={p.data.orcid}
+                      rel="noopener"
+                      target="_blank"
+                      title={`ORCID · ${p.data.nombre}`}
+                      aria-label={`${t(lang, 'perfilOrcid')} ${p.data.nombre} (${t(lang, 'nuevaPestana')})`}
+                    >
+                      <Image src={p.data.foto} alt={altFoto(p.data, lang)} width={g.clave === 'investigacion' ? 128 : 88} densities={[1, 2]} format="webp" class="foto" />
+                    </a>
+                  ) : (
+                    <Image src={p.data.foto} alt={altFoto(p.data, lang)} width={g.clave === 'investigacion' ? 128 : 88} densities={[1, 2]} format="webp" class="foto" />
+                  ))}
                 <div>
                   <h3>{p.data.nombre}</h3>
                   <p class="rol sans">
@@ -87,6 +101,27 @@ const grupos = [
     border-radius: 50%;
     flex: 0 0 auto;
     background: var(--roca-2);
+  }
+  /* Foto enlazada al perfil ORCID: un anillo indica que se puede hacer clic. */
+  .foto-enlace {
+    flex: 0 0 auto;
+    display: block;
+    border-radius: 50%;
+    line-height: 0;
+    outline-offset: 3px;
+  }
+  .foto-enlace .foto {
+    box-shadow: 0 0 0 2px var(--roca), 0 0 0 3px var(--linea);
+    transition: box-shadow 160ms ease-out;
+  }
+  .foto-enlace:hover .foto,
+  .foto-enlace:focus-visible .foto {
+    box-shadow: 0 0 0 2px var(--roca), 0 0 0 4px var(--magenta);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .foto-enlace .foto {
+      transition: none;
+    }
   }
   h3 {
     font-size: 1.3rem;

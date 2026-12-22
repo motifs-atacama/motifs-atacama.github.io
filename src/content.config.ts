@@ -126,6 +126,10 @@ const equipo = defineCollection({
       foto: image().optional(),
       foto_alt_es: opcional,
       foto_alt_en: opcional,
+      orcid: z
+        .string()
+        .regex(/^https:\/\/orcid\.org\/\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/, 'Usa la dirección completa del ORCID, por ejemplo https://orcid.org/0000-0001-9526-9077')
+        .optional(),
       bio_es: opcional,
       bio_en: opcional,
     }),

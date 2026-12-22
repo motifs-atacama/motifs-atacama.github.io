@@ -171,6 +171,10 @@ content:
     label: Texto alternativo de la foto (inglés)
     type: string
     description: Opcional. Si lo dejas vacío, se usa «Portrait of» y el nombre.
+  - name: orcid
+    label: ORCID
+    type: string
+    description: Opcional. Dirección completa del perfil, por ejemplo https://orcid.org/0000-0001-9526-9077. Si se llena, la foto de la persona enlaza a su ORCID en la página Equipo.
   - name: bio_es
     label: Biografía (español)
     type: rich-text
